@@ -72,22 +72,22 @@ export function Header() {
       >
         {/* Main Navigation */}
         <div
-          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-[height] duration-300 ${
-            scrolled ? "h-16 md:h-[72px]" : "h-20 md:h-24"
+          className={`max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-[height] duration-300 ${
+            scrolled ? "h-14 sm:h-16 lg:h-[72px]" : "h-16 sm:h-20 lg:h-24"
           }`}
         >
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0">
             <img
               src="/images/logo.jpg"
               alt="Triangle Techno Ventures Ltd."
               className={`w-auto object-contain rounded-md bg-white p-0.5 transition-all duration-300 ${
-                scrolled ? "h-11 md:h-12" : "h-14 md:h-16"
+                scrolled ? "h-9 sm:h-11 lg:h-12" : "h-11 sm:h-14 lg:h-16"
               }`}
             />
           </Link>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navLinks.map((link) => {
               const active =
                 link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -95,7 +95,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 ${
+                  className={`relative px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${
                     active
                       ? "text-brand-red"
                       : "text-slate-700 dark:text-slate-200 hover:text-brand-red hover:bg-slate-50 dark:hover:bg-slate-800/70"
@@ -115,13 +115,13 @@ export function Header() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             <motion.button
               type="button"
               onClick={() => setQuoteOpen(true)}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold shadow-sm transition-colors duration-200 cursor-pointer"
+              className="relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors duration-200 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="hidden sm:inline">{TRANSLATIONS.nav.quoteBasket[locale]}</span>
@@ -137,7 +137,7 @@ export function Header() {
               title={locale === "en" ? "Switch to বাংলা" : "Switch to English"}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-brand-charcoal hover:bg-brand-red-light dark:hover:bg-brand-red/15 hover:border-brand-red/40 hover:text-brand-red text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-brand-charcoal hover:bg-brand-red-light dark:hover:bg-brand-red/15 hover:border-brand-red/40 hover:text-brand-red text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer"
             >
               <Globe className="w-4 h-4 text-brand-red" />
               <span>{locale === "en" ? "EN" : "বাংলা"}</span>

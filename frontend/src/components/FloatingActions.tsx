@@ -11,7 +11,7 @@ export function FloatingActions() {
   )}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col gap-2.5 sm:gap-3">
       {/* Email Button with gentle attention pulse */}
       <div className="relative">
         <motion.span
@@ -27,7 +27,7 @@ export function FloatingActions() {
           whileHover={{ scale: 1.08, y: -2 }}
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.2 }}
-          className="relative group flex items-center justify-center w-12 h-12 rounded-full bg-brand-dark hover:bg-brand-red text-white shadow-lg border border-white/15 transition-colors duration-200"
+          className="relative group flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-brand-dark hover:bg-brand-red text-white shadow-lg border border-white/15 transition-colors duration-200"
         >
           <Mail className="w-5 h-5" />
         </motion.a>
@@ -50,7 +50,7 @@ export function FloatingActions() {
           whileHover={{ scale: 1.08, y: -2 }}
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.2 }}
-          className="relative group flex items-center justify-center w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg transition-colors duration-200"
+          className="relative group flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg transition-colors duration-200"
         >
           <MessageCircle className="w-6 h-6" />
         </motion.a>

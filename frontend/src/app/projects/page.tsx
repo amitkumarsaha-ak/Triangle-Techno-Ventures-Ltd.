@@ -122,7 +122,7 @@ export default function ProjectsPage() {
         </StaggerGrid>
 
         {/* Bottom CTA */}
-        <FadeUp className="mt-12 p-8 rounded-2xl bg-brand-dark text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+        <FadeUp className="mt-12 p-6 sm:p-8 rounded-2xl bg-brand-dark text-white flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <h3 className="text-xl font-extrabold">
               {locale === "bn"
@@ -138,7 +138,7 @@ export default function ProjectsPage() {
           <button
             type="button"
             onClick={() => openSurveyModal()}
-            className="px-6 py-3 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm shrink-0 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm shrink-0 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
           >
             {TRANSLATIONS.services.bookSurvey[locale]}
           </button>

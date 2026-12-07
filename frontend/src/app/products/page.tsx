@@ -81,24 +81,24 @@ function ProductsCatalogInner() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Category Filter Sidebar */}
+          {/* Category Filter Sidebar (horizontal scroll on mobile/tablet, vertical sticky on laptop/desktop) */}
           <aside className="lg:w-72 shrink-0">
-            <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 p-4 sticky top-28">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 lg:sticky lg:top-28">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 pb-2.5 lg:pb-3 border-b border-slate-100 dark:border-slate-800">
                 <Filter className="w-4 h-4 text-brand-red" />
                 <span>10 Product Categories</span>
               </div>
-              <div className="mt-3 space-y-1">
+              <div className="mt-3 flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto lg:overflow-visible pb-1.5 lg:pb-0">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("all")}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center justify-between cursor-pointer ${
+                  className={`shrink-0 lg:shrink lg:w-full text-left px-3 py-2 lg:py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                     selectedCategory === "all"
                       ? "bg-brand-red text-white"
-                      : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      : "text-slate-700 dark:text-slate-200 bg-slate-50 lg:bg-transparent dark:bg-brand-dark lg:dark:bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
-                  <span>{TRANSLATIONS.products.allCategories[locale]}</span>
+                  <span className="whitespace-nowrap lg:whitespace-normal">{TRANSLATIONS.products.allCategories[locale]}</span>
                   <span className="text-xs opacity-80">{PRODUCTS.length}</span>
                 </button>
 
@@ -110,20 +110,20 @@ function ProductsCatalogInner() {
                       key={cat.id}
                       type="button"
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center justify-between gap-2 cursor-pointer ${
+                      className={`shrink-0 lg:shrink lg:w-full text-left px-3 py-2 lg:py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                         active
                           ? "bg-brand-red text-white"
-                          : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          : "text-slate-700 dark:text-slate-200 bg-slate-50 lg:bg-transparent dark:bg-brand-dark lg:dark:bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800"
                       }`}
                     >
-                      <span className="flex items-center gap-2 truncate">
+                      <span className="flex items-center gap-2 whitespace-nowrap lg:whitespace-normal lg:truncate">
                         <CategoryIcon
                           name={cat.iconName}
                           className={`w-4 h-4 shrink-0 ${
                             active ? "text-white" : "text-brand-red"
                           }`}
                         />
-                        <span className="truncate">{cat.name[locale]}</span>
+                        <span className="lg:truncate">{cat.name[locale]}</span>
                       </span>
                       <span className="text-xs opacity-80 shrink-0">{count}</span>
                     </button>
@@ -257,7 +257,7 @@ function ProductsCatalogInner() {
                       </div>
 
                       {/* Actions */}
-                      <div className="m-6 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2.5">
+                      <div className="m-5 sm:m-6 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <button
                           type="button"
                           onClick={() => downloadProductDatasheet(product)}

@@ -27,7 +27,7 @@ export default function ServicesPage() {
           <button
             type="button"
             onClick={() => openSurveyModal()}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm shrink-0 shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm shrink-0 shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
           >
             <CalendarCheck2 className="w-5 h-5" />
             <span>{TRANSLATIONS.services.bookSurvey[locale]}</span>

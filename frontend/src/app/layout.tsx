@@ -33,7 +33,7 @@ export default function RootLayout({
         <AppProvider>
           <MotionProvider>
             <Header />
-            <main className="flex-1 flex flex-col">
+            <main className="flex-1 flex flex-col overflow-x-clip">
               <PageTransition>{children}</PageTransition>
             </main>
             <Footer />

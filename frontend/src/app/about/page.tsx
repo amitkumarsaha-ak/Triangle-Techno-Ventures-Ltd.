@@ -182,10 +182,10 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
               >
                 <span>{TRANSLATIONS.nav.contact[locale]}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -193,7 +193,7 @@ export default function AboutPage() {
               <button
                 type="button"
                 onClick={() => openSurveyModal()}
-                className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-brand-red text-white text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                className="px-6 py-3.5 rounded-lg bg-white/10 hover:bg-brand-red text-white text-sm font-bold text-center transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
               >
                 {TRANSLATIONS.services.bookSurvey[locale]}
               </button>

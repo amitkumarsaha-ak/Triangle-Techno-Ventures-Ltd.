@@ -52,25 +52,25 @@ export default function HomePage() {
           />
         ))}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-          <FadeUp className="max-w-3xl space-y-6" yOffset={16} duration={0.5}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24 relative z-10">
+          <FadeUp className="max-w-3xl space-y-5 sm:space-y-6" yOffset={16} duration={0.5}>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-red/15 border border-brand-red/40 text-red-200 text-xs font-semibold">
-              <ShieldCheck className="w-4 h-4 text-brand-red" />
+              <ShieldCheck className="w-4 h-4 text-brand-red shrink-0" />
               <span>{TRANSLATIONS.hero.badge[locale]}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
               {TRANSLATIONS.hero.title[locale]}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-lg text-slate-300 leading-relaxed">
               {TRANSLATIONS.hero.subtitle[locale]}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm shadow-lg transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
               >
                 <span>{TRANSLATIONS.hero.ctaProducts[locale]}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -79,7 +79,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setQuoteOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-white text-brand-dark hover:bg-brand-red hover:text-white font-bold text-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer group"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-white text-brand-dark hover:bg-brand-red hover:text-white font-bold text-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer group"
               >
                 <ShoppingBag className="w-4 h-4 text-brand-red group-hover:text-white transition-colors" />
                 <span>{TRANSLATIONS.hero.ctaQuote[locale]}</span>
@@ -88,7 +88,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => openSurveyModal()}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-white/25 hover:border-brand-red hover:bg-brand-red/20 text-white font-semibold text-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg border border-white/25 hover:border-brand-red hover:bg-brand-red/20 text-white font-semibold text-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
               >
                 <CalendarCheck2 className="w-4 h-4 text-brand-red" />
                 <span>{TRANSLATIONS.hero.ctaSurvey[locale]}</span>
@@ -121,7 +121,7 @@ export default function HomePage() {
               {TRANSLATIONS.home.complianceTitle[locale]}
             </p>
           </FadeUp>
-          <StaggerGrid className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {COMPLIANCE_BADGES.map((badge) => (
               <StaggerItem key={badge.code}>
                 <div className="h-full p-4 rounded-xl bg-white dark:bg-brand-dark border border-slate-200 dark:border-slate-800 hover:border-brand-red/50 hover:shadow-md transition-all duration-200 flex items-start gap-3 shadow-2xs">
@@ -163,7 +163,7 @@ export default function HomePage() {
             </Link>
           </FadeUp>
 
-          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {PRODUCT_CATEGORIES.map((cat) => (
               <InteractiveCard
                 key={cat.id}
@@ -284,7 +284,7 @@ export default function HomePage() {
               {TRANSLATIONS.home.clientsTitle[locale]}
             </h2>
           </FadeUp>
-          <StaggerGrid className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {CLIENT_PARTNERS.map((client) => (
               <StaggerItem key={client}>
                 <div className="h-full px-4 py-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-brand-charcoal hover:border-brand-red/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm transition-all duration-200 flex items-center justify-center gap-2 text-center">
@@ -301,7 +301,7 @@ export default function HomePage() {
 
       {/* Quick Quote CTA */}
       <section className="bg-brand-red text-white">
-        <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
           <div className="max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               {TRANSLATIONS.home.quickQuoteTitle[locale]}
@@ -310,16 +310,16 @@ export default function HomePage() {
               {TRANSLATIONS.home.quickQuoteDesc[locale]}
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 shrink-0 w-full sm:w-auto justify-center">
             <Link
               href="/products"
-              className="px-6 py-3.5 rounded-lg bg-white text-brand-red font-bold text-sm hover:bg-slate-100 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              className="px-6 py-3.5 rounded-lg bg-white text-brand-red font-bold text-sm text-center hover:bg-slate-100 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
             >
               {TRANSLATIONS.home.viewAllProducts[locale]}
             </Link>
             <Link
               href="/contact"
-              className="px-6 py-3.5 rounded-lg bg-brand-dark text-white font-bold text-sm hover:bg-black transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              className="px-6 py-3.5 rounded-lg bg-brand-dark text-white font-bold text-sm text-center hover:bg-black transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
             >
               {TRANSLATIONS.nav.contact[locale]}
             </Link>

@@ -156,7 +156,7 @@ export default function ContactPage() {
             </div>
 
             {/* Embedded Google Map (Uttara, Dhaka) */}
-            <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden h-64">
+            <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden h-56 sm:h-64 lg:h-72">
               <iframe
                 title="Triangle Techno Ventures Ltd. Location"
                 src="https://www.google.com/maps?q=Uttara+Sector+4+Dhaka+Bangladesh&output=embed"
@@ -254,7 +254,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 text-white font-bold text-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 text-white font-bold text-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     <span>
