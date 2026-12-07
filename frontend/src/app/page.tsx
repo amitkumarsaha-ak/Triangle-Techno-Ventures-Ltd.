@@ -19,11 +19,11 @@ import { CategoryIcon } from "@/components/CategoryIcon";
 import { FadeUp, InteractiveCard, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
 const HERO_IMAGES = [
-  "/images/hero/hero-1.jpg",
+  "/images/hero/hero-1.webp",
   "/images/hero/hero-2.jpg",
-  "/images/hero/hero-3.jpg",
-  "/images/hero/hero-4.jpg",
-  "/images/hero/hero-5.jpg",
+  "/images/hero/hero-3.webp",
+  "/images/hero/hero-4.webp",
+  "/images/hero/hero-5.webp",
 ];
 
 export default function HomePage() {
@@ -33,7 +33,7 @@ export default function HomePage() {
   useEffect(() => {
     const timer = setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 3000);
+    }, 2000);
     return () => clearInterval(timer);
   }, []);
 
@@ -46,7 +46,7 @@ export default function HomePage() {
             key={src}
             src={src}
             alt={`Triangle Techno Ventures Fire Safety ${idx + 1}`}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
               idx === heroIndex ? "opacity-100" : "opacity-0"
             }`}
           />
