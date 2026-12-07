@@ -12,7 +12,7 @@ export default function ServicesPage() {
   const { locale, openSurveyModal, addQuoteItem, isInQuote } = useApp();
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-slate-50 dark:bg-brand-dark min-h-screen">
       {/* Header */}
       <section className="bg-brand-dark text-white border-b-4 border-brand-red">
         <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -44,11 +44,11 @@ export default function ServicesPage() {
               <InteractiveCard
                 key={svc.id}
                 id={svc.id}
-                className="scroll-mt-28 group bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col justify-between"
+                className="scroll-mt-28 group bg-white dark:bg-brand-charcoal rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   {/* Service Image */}
-                  <div className="relative aspect-[16/10] w-full bg-slate-100 border-b border-slate-100 overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full bg-slate-100 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-800 overflow-hidden">
                     <img
                       src={svc.image}
                       alt={svc.name[locale]}
@@ -62,15 +62,15 @@ export default function ServicesPage() {
                   {/* Card Body */}
                   <div className="p-6 pb-0 space-y-4">
                     <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-brand-red-light text-brand-red flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-10 h-10 rounded-lg bg-brand-red-light dark:bg-brand-red/15 text-brand-red flex items-center justify-center shrink-0 mt-0.5">
                         <CategoryIcon name={svc.iconName} className="w-5 h-5" />
                       </div>
-                      <h2 className="text-lg font-extrabold text-slate-900 leading-snug">
+                      <h2 className="text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
                         {svc.name[locale]}
                       </h2>
                     </div>
 
-                    <p className="text-slate-600 text-sm leading-relaxed">
+                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
                       {svc.summary[locale]}
                     </p>
 
@@ -82,7 +82,7 @@ export default function ServicesPage() {
                         {svc.deliverables.map((item, idx) => (
                           <li
                             key={idx}
-                            className="flex items-start gap-2 text-xs text-slate-700"
+                            className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-brand-red shrink-0 mt-0.5" />
                             <span>{item[locale]}</span>
@@ -95,7 +95,7 @@ export default function ServicesPage() {
                       {svc.standards.map((std) => (
                         <span
                           key={std}
-                          className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-slate-700"
+                          className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-50 dark:bg-brand-dark border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                         >
                           {std}
                         </span>
@@ -105,7 +105,7 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Card Actions */}
-                <div className="p-6 pt-5 mt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="p-6 pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => openSurveyModal(svc.name.en)}
@@ -130,7 +130,7 @@ export default function ServicesPage() {
                     className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border text-xs font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer ${
                       added
                         ? "bg-emerald-600 border-emerald-600 text-white"
-                        : "bg-white border-slate-300 text-slate-800 hover:border-brand-red hover:text-brand-red hover:bg-brand-red-light"
+                        : "bg-white dark:bg-brand-dark border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-brand-red hover:text-brand-red hover:bg-brand-red-light dark:hover:bg-brand-red/15"
                     }`}
                   >
                     {added ? (

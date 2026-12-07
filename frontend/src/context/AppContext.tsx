@@ -13,10 +13,15 @@ export interface QuoteItem {
   quantity: number;
 }
 
+export type Theme = "light" | "dark";
+
 interface AppContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
   quoteItems: QuoteItem[];
   addQuoteItem: (item: Omit<QuoteItem, "quantity">) => void;
   removeQuoteItem: (id: string) => void;
@@ -35,9 +40,11 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 const LOCALE_STORAGE_KEY = "ttvl_locale";
 const QUOTE_STORAGE_KEY = "ttvl_quote_basket";
+const THEME_STORAGE_KEY = "ttvl_theme";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
+  const [theme, setThemeState] = useState<Theme>("light");
   const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([]);
   const [isQuoteOpen, setQuoteOpen] = useState(false);
   const [isSurveyOpen, setSurveyOpen] = useState(false);
@@ -49,6 +56,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const savedLocale = localStorage.getItem(LOCALE_STORAGE_KEY);
       if (savedLocale === "en" || savedLocale === "bn") {
         setLocaleState(savedLocale);
+      }
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        setThemeState(savedTheme);
       }
       const savedQuote = localStorage.getItem(QUOTE_STORAGE_KEY);
       if (savedQuote) {
@@ -76,6 +87,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [theme, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
       localStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(quoteItems));
     } catch {
       // Ignore storage errors
@@ -84,6 +110,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = (next: Locale) => setLocaleState(next);
   const toggleLocale = () => setLocaleState((prev) => (prev === "en" ? "bn" : "en"));
+  const setTheme = (next: Theme) => setThemeState(next);
+  const toggleTheme = () => setThemeState((prev) => (prev === "light" ? "dark" : "light"));
 
   const addQuoteItem = (item: Omit<QuoteItem, "quantity">) => {
     setQuoteItems((prev) => {
@@ -122,6 +150,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         locale,
         setLocale,
         toggleLocale,
+        theme,
+        setTheme,
+        toggleTheme,
         quoteItems,
         addQuoteItem,
         removeQuoteItem,

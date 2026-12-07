@@ -63,7 +63,7 @@ export function SiteSurveyModal() {
         onClick={() => setSurveyOpen(false)}
       />
 
-      <div className="relative z-10 w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div className="relative z-10 w-full max-w-lg bg-white dark:bg-brand-charcoal rounded-2xl shadow-2xl overflow-hidden">
         <div className="px-6 py-4 bg-brand-dark text-white flex items-center justify-between border-b-2 border-brand-red">
           <div className="flex items-center gap-2">
             <CalendarCheck2 className="w-5 h-5 text-brand-red" />
@@ -103,7 +103,7 @@ export function SiteSurveyModal() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3.5">
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
                 {TRANSLATIONS.services.surveyModalDesc[locale]}
               </p>
 

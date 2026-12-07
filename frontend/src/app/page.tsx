@@ -114,23 +114,23 @@ export default function HomePage() {
       </section>
 
       {/* Compliance Badges */}
-      <section className="bg-slate-50 border-b border-slate-200">
+      <section className="bg-slate-50 dark:bg-brand-charcoal border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <FadeUp>
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-500 text-center mb-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 text-center mb-5">
               {TRANSLATIONS.home.complianceTitle[locale]}
             </p>
           </FadeUp>
           <StaggerGrid className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {COMPLIANCE_BADGES.map((badge) => (
               <StaggerItem key={badge.code}>
-                <div className="h-full p-4 rounded-xl bg-white border border-slate-200 hover:border-brand-red/50 hover:shadow-md transition-all duration-200 flex items-start gap-3 shadow-2xs">
-                  <div className="w-10 h-10 rounded-lg bg-brand-red-light text-brand-red flex items-center justify-center shrink-0 font-extrabold text-xs">
+                <div className="h-full p-4 rounded-xl bg-white dark:bg-brand-dark border border-slate-200 dark:border-slate-800 hover:border-brand-red/50 hover:shadow-md transition-all duration-200 flex items-start gap-3 shadow-2xs">
+                  <div className="w-10 h-10 rounded-lg bg-brand-red-light dark:bg-brand-red/15 text-brand-red flex items-center justify-center shrink-0 font-extrabold text-xs">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-sm text-slate-900">{badge.title[locale]}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">{badge.subtitle[locale]}</p>
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">{badge.title[locale]}</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{badge.subtitle[locale]}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -140,17 +140,17 @@ export default function HomePage() {
       </section>
 
       {/* 10 Product Categories */}
-      <section className="py-16 lg:py-20 bg-white">
+      <section className="py-16 lg:py-20 bg-white dark:bg-brand-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeUp className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
                 10 Core Categories
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
                 {TRANSLATIONS.home.categoriesTitle[locale]}
               </h2>
-              <p className="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+              <p className="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
                 {TRANSLATIONS.home.categoriesSubtitle[locale]}
               </p>
             </div>
@@ -167,14 +167,14 @@ export default function HomePage() {
             {PRODUCT_CATEGORIES.map((cat) => (
               <InteractiveCard
                 key={cat.id}
-                className="group rounded-xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between"
+                className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-charcoal overflow-hidden flex flex-col justify-between"
               >
                 <Link
                   href={`/products?category=${cat.id}`}
                   className="flex flex-col justify-between h-full"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                    <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-100 dark:border-slate-800">
                       <img
                         src={cat.image}
                         alt={cat.name[locale]}
@@ -182,16 +182,16 @@ export default function HomePage() {
                       />
                     </div>
                     <div className="p-4 pb-0">
-                      <h3 className="font-bold text-slate-900 group-hover:text-brand-red transition-colors text-base">
+                      <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-brand-red transition-colors text-base">
                         {cat.name[locale]}
                       </h3>
-                      <p className="text-xs text-slate-600 mt-1.5 line-clamp-3 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-3 leading-relaxed">
                         {cat.shortDesc[locale]}
                       </p>
                     </div>
                   </div>
 
-                  <div className="m-4 mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-red">
+                  <div className="m-4 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-brand-red">
                     <span>{cat.standards[0]}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -203,17 +203,17 @@ export default function HomePage() {
       </section>
 
       {/* 7 Technical Engineering Services Overview */}
-      <section className="py-16 lg:py-20 bg-slate-50 border-y border-slate-200">
+      <section className="py-16 lg:py-20 bg-slate-50 dark:bg-brand-charcoal border-y border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeUp className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
                 7 Engineering Divisions
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
                 {TRANSLATIONS.home.servicesTitle[locale]}
               </h2>
-              <p className="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+              <p className="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
                 {TRANSLATIONS.home.servicesSubtitle[locale]}
               </p>
             </div>
@@ -230,10 +230,10 @@ export default function HomePage() {
             {TECHNICAL_SERVICES.map((svc) => (
               <InteractiveCard
                 key={svc.id}
-                className="group rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between"
+                className="group rounded-xl bg-white dark:bg-brand-dark border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between"
               >
                 <Link href={`/services#${svc.id}`} className="block flex-1">
-                  <div className="relative aspect-[16/10] w-full bg-slate-100 border-b border-slate-100 overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full bg-slate-100 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-800 overflow-hidden">
                     <img
                       src={svc.image}
                       alt={svc.name[locale]}
@@ -245,21 +245,21 @@ export default function HomePage() {
                   </div>
                   <div className="p-5 pb-0">
                     <div className="flex items-center gap-2.5 mb-2">
-                      <div className="w-8 h-8 rounded-lg bg-brand-dark text-white flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-brand-dark dark:bg-brand-charcoal text-white flex items-center justify-center shrink-0">
                         <CategoryIcon name={svc.iconName} className="w-4 h-4 text-brand-red" />
                       </div>
-                      <h3 className="font-bold text-lg text-slate-900 group-hover:text-brand-red transition-colors leading-snug">
+                      <h3 className="font-bold text-lg text-slate-900 dark:text-white group-hover:text-brand-red transition-colors leading-snug">
                         {svc.name[locale]}
                       </h3>
                     </div>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                       {svc.summary[locale]}
                     </p>
                   </div>
                 </Link>
 
-                <div className="m-5 mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-500">
+                <div className="m-5 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {svc.standards.slice(0, 2).join(" • ")}
                   </span>
                   <button
@@ -277,19 +277,19 @@ export default function HomePage() {
       </section>
 
       {/* Client Logos */}
-      <section className="py-14 bg-white">
+      <section className="py-14 bg-white dark:bg-brand-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeUp>
-            <h2 className="text-center text-sm font-bold uppercase tracking-widest text-slate-500 mb-8">
+            <h2 className="text-center text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-8">
               {TRANSLATIONS.home.clientsTitle[locale]}
             </h2>
           </FadeUp>
           <StaggerGrid className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {CLIENT_PARTNERS.map((client) => (
               <StaggerItem key={client}>
-                <div className="h-full px-4 py-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-brand-red/40 hover:bg-white hover:shadow-sm transition-all duration-200 flex items-center justify-center gap-2 text-center">
+                <div className="h-full px-4 py-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-brand-charcoal hover:border-brand-red/40 hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm transition-all duration-200 flex items-center justify-center gap-2 text-center">
                   <Building2 className="w-4 h-4 text-brand-red shrink-0" />
-                  <span className="text-xs sm:text-sm font-semibold text-slate-700">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
                     {client}
                   </span>
                 </div>

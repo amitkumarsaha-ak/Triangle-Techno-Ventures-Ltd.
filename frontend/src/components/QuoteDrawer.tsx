@@ -86,7 +86,7 @@ export function QuoteDrawer() {
       />
 
       {/* Drawer Panel */}
-      <aside className="relative z-10 w-full max-w-lg bg-white h-full flex flex-col shadow-2xl">
+      <aside className="relative z-10 w-full max-w-lg bg-white dark:bg-brand-charcoal h-full flex flex-col shadow-2xl">
         {/* Header */}
         <div className="px-6 py-4 bg-brand-dark text-white flex items-center justify-between border-b-2 border-brand-red">
           <div className="flex items-center gap-2.5">
@@ -129,11 +129,11 @@ export function QuoteDrawer() {
             </div>
           ) : quoteItems.length === 0 ? (
             <div className="py-12 text-center space-y-3">
-              <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto" />
-              <h3 className="font-bold text-slate-800">
+              <ShoppingBag className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto" />
+              <h3 className="font-bold text-slate-800 dark:text-slate-100">
                 {TRANSLATIONS.quote.emptyTitle[locale]}
               </h3>
-              <p className="text-sm text-slate-500 max-w-xs mx-auto">
+              <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
                 {TRANSLATIONS.quote.emptyDesc[locale]}
               </p>
             </div>

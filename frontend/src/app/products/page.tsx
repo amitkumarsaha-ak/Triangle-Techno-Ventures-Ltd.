@@ -54,7 +54,7 @@ function ProductsCatalogInner() {
   );
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-slate-50 dark:bg-brand-dark min-h-screen">
       {/* Page Header */}
       <section className="bg-brand-dark text-white border-b-4 border-brand-red">
         <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -83,8 +83,8 @@ function ProductsCatalogInner() {
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Category Filter Sidebar */}
           <aside className="lg:w-72 shrink-0">
-            <div className="bg-white rounded-xl border border-slate-200 p-4 sticky top-28">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 px-2 pb-3 border-b border-slate-100">
+            <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 p-4 sticky top-28">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <Filter className="w-4 h-4 text-brand-red" />
                 <span>10 Product Categories</span>
               </div>
@@ -95,7 +95,7 @@ function ProductsCatalogInner() {
                   className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center justify-between cursor-pointer ${
                     selectedCategory === "all"
                       ? "bg-brand-red text-white"
-                      : "text-slate-700 hover:bg-slate-100"
+                      : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
                   <span>{TRANSLATIONS.products.allCategories[locale]}</span>
@@ -113,7 +113,7 @@ function ProductsCatalogInner() {
                       className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                         active
                           ? "bg-brand-red text-white"
-                          : "text-slate-700 hover:bg-slate-100"
+                          : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                       }`}
                     >
                       <span className="flex items-center gap-2 truncate">
@@ -137,14 +137,14 @@ function ProductsCatalogInner() {
           <div className="flex-1">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div>
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
                   {activeCategoryObj
                     ? activeCategoryObj.name[locale]
                     : TRANSLATIONS.products.allCategories[locale]}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   {TRANSLATIONS.products.showingCount[locale]}{" "}
-                  <span className="font-bold text-slate-800">{filteredProducts.length}</span>{" "}
+                  <span className="font-bold text-slate-800 dark:text-slate-200">{filteredProducts.length}</span>{" "}
                   {TRANSLATIONS.products.itemsLabel[locale]}
                 </p>
               </div>
@@ -156,7 +156,7 @@ function ProductsCatalogInner() {
                     setSelectedCategory("all");
                     setSearchQuery("");
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-brand-charcoal text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{TRANSLATIONS.products.resetFilters[locale]}</span>
@@ -165,8 +165,8 @@ function ProductsCatalogInner() {
             </div>
 
             {filteredProducts.length === 0 ? (
-              <div className="bg-white rounded-xl border border-slate-200 p-12 text-center space-y-3">
-                <p className="text-slate-700 font-semibold">
+              <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 p-12 text-center space-y-3">
+                <p className="text-slate-700 dark:text-slate-200 font-semibold">
                   {TRANSLATIONS.products.noResults[locale]}
                 </p>
                 <button
@@ -195,10 +195,10 @@ function ProductsCatalogInner() {
                   return (
                     <InteractiveCard
                       key={product.id}
-                      className="group bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col justify-between"
+                      className="group bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden flex flex-col justify-between"
                     >
                       <div>
-                        <div className="aspect-[16/10] w-full bg-slate-100 border-b border-slate-100 overflow-hidden">
+                        <div className="aspect-[16/10] w-full bg-slate-100 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-800 overflow-hidden">
                           <img
                             src={product.image || `/images/products/${product.id}.jpg`}
                             alt={product.name[locale]}
@@ -207,18 +207,18 @@ function ProductsCatalogInner() {
                         </div>
                         <div className="p-6 pb-0">
                           <div className="flex items-center justify-between gap-2 mb-3">
-                            <span className="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded">
+                            <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-brand-dark px-2.5 py-1 rounded">
                               {product.sku}
                             </span>
-                            <span className="text-xs font-semibold text-brand-red bg-brand-red-light px-2.5 py-1 rounded">
+                            <span className="text-xs font-semibold text-brand-red bg-brand-red-light dark:bg-brand-red/15 px-2.5 py-1 rounded">
                               {category?.name[locale]}
                             </span>
                           </div>
 
-                          <h3 className="text-lg font-bold text-slate-900 leading-snug">
+                          <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
                             {product.name[locale]}
                           </h3>
-                          <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                          <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                             {product.description[locale]}
                           </p>
 
@@ -227,7 +227,7 @@ function ProductsCatalogInner() {
                             {product.standards.map((std) => (
                               <span
                                 key={std}
-                                className="text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-200 text-slate-700 bg-slate-50"
+                                className="text-[11px] font-semibold px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-brand-dark"
                               >
                                 {std}
                               </span>
@@ -235,7 +235,7 @@ function ProductsCatalogInner() {
                           </div>
 
                           {/* Specs */}
-                          <div className="mt-4 pt-3 border-t border-slate-100">
+                          <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                               {TRANSLATIONS.products.specs[locale]}
                             </p>
@@ -245,8 +245,8 @@ function ProductsCatalogInner() {
                                   key={spec.label}
                                   className="flex items-center justify-between text-xs gap-2"
                                 >
-                                  <dt className="text-slate-500">{spec.label}</dt>
-                                  <dd className="font-semibold text-slate-800 text-right">
+                                  <dt className="text-slate-500 dark:text-slate-400">{spec.label}</dt>
+                                  <dd className="font-semibold text-slate-800 dark:text-slate-200 text-right">
                                     {spec.value}
                                   </dd>
                                 </div>
@@ -257,11 +257,11 @@ function ProductsCatalogInner() {
                       </div>
 
                       {/* Actions */}
-                      <div className="m-6 mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                      <div className="m-6 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2.5">
                         <button
                           type="button"
                           onClick={() => downloadProductDatasheet(product)}
-                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-slate-300 bg-white hover:border-brand-red hover:bg-brand-red-light hover:text-brand-red text-slate-800 text-xs font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-brand-dark hover:border-brand-red hover:bg-brand-red-light dark:hover:bg-brand-red/15 hover:text-brand-red text-slate-800 dark:text-slate-200 text-xs font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
                         >
                           <FileDown className="w-4 h-4 text-brand-red" />
                           <span>{TRANSLATIONS.products.downloadDatasheet[locale]}</span>

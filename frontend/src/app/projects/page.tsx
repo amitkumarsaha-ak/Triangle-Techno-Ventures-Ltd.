@@ -23,7 +23,7 @@ export default function ProjectsPage() {
     sector === "All" ? PROJECTS : PROJECTS.filter((p) => p.sector === sector);
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-slate-50 dark:bg-brand-dark min-h-screen">
       {/* Header */}
       <section className="bg-brand-dark text-white border-b-4 border-brand-red">
         <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -47,7 +47,7 @@ export default function ProjectsPage() {
               className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer ${
                 sector === s
                   ? "bg-brand-red text-white shadow-sm"
-                  : "bg-white border border-slate-200 text-slate-700 hover:border-brand-red/50 hover:text-brand-red hover:bg-brand-red-light"
+                  : "bg-white dark:bg-brand-charcoal border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-red/50 hover:text-brand-red hover:bg-brand-red-light dark:hover:bg-brand-red/15"
               }`}
             >
               {s === "All" ? TRANSLATIONS.projects.allSectors[locale] : s}
@@ -64,10 +64,10 @@ export default function ProjectsPage() {
           {filtered.map((proj) => (
             <InteractiveCard
               key={proj.id}
-              className="group bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-2xs"
+              className="group bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between shadow-2xs"
             >
               <div>
-                <div className="relative aspect-[16/10] w-full bg-slate-100 border-b border-slate-100 overflow-hidden">
+                <div className="relative aspect-[16/10] w-full bg-slate-100 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-800 overflow-hidden">
                   <img
                     src={proj.image}
                     alt={proj.title[locale]}
@@ -80,17 +80,17 @@ export default function ProjectsPage() {
 
                 <div className="p-6 pb-0">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold text-brand-red bg-brand-red-light px-2.5 py-1 rounded">
+                    <span className="text-xs font-bold text-brand-red bg-brand-red-light dark:bg-brand-red/15 px-2.5 py-1 rounded">
                       {proj.sector}
                     </span>
                   </div>
 
-                  <h2 className="text-lg font-bold text-slate-900 leading-snug">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
                     {proj.title[locale]}
                   </h2>
 
-                  <div className="mt-2 space-y-1 text-xs text-slate-500">
-                    <p className="flex items-center gap-1.5 font-semibold text-slate-700">
+                  <div className="mt-2 space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
                       <Building2 className="w-3.5 h-3.5 text-brand-red" />
                       <span>{proj.client}</span>
                     </p>
@@ -100,17 +100,17 @@ export default function ProjectsPage() {
                     </p>
                   </div>
 
-                  <p className="text-sm text-slate-600 mt-4 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
                     {proj.scope[locale]}
                   </p>
                 </div>
               </div>
 
-              <div className="m-6 mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+              <div className="m-6 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
                 {proj.highlights.map((h) => (
                   <span
                     key={h}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold bg-slate-100 dark:bg-brand-dark text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded"
                   >
                     <CheckCircle2 className="w-3 h-3 text-brand-red" />
                     <span>{h}</span>

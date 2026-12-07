@@ -3,14 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ShoppingBag, Phone, Mail, Globe, Clock } from "lucide-react";
+import { Menu, X, ShoppingBag, Phone, Mail, Globe, Clock, Sun, Moon } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useApp } from "@/context/AppContext";
 import { SITE_INFO } from "@/data/site";
 import { TRANSLATIONS } from "@/data/translations";
 
 export function Header() {
-  const { locale, toggleLocale, quoteItems, setQuoteOpen } = useApp();
+  const { locale, toggleLocale, theme, toggleTheme, quoteItems, setQuoteOpen } = useApp();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -66,8 +66,8 @@ export function Header() {
       <header
         className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-slate-200/90 shadow-md"
-            : "bg-white border-slate-200 shadow-sm"
+            ? "bg-white/95 dark:bg-brand-dark/95 backdrop-blur-md border-slate-200/90 dark:border-slate-800 shadow-md"
+            : "bg-white dark:bg-brand-dark border-slate-200 dark:border-slate-800 shadow-sm"
         }`}
       >
         {/* Main Navigation */}
@@ -80,7 +80,7 @@ export function Header() {
             <img
               src="/images/logo.jpg"
               alt="Triangle Techno Ventures Ltd."
-              className={`w-auto object-contain transition-all duration-300 ${
+              className={`w-auto object-contain rounded-md bg-white p-0.5 transition-all duration-300 ${
                 scrolled ? "h-11 md:h-12" : "h-14 md:h-16"
               }`}
             />
@@ -98,14 +98,14 @@ export function Header() {
                   className={`relative px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 ${
                     active
                       ? "text-brand-red"
-                      : "text-slate-700 hover:text-brand-red hover:bg-slate-50"
+                      : "text-slate-700 dark:text-slate-200 hover:text-brand-red hover:bg-slate-50 dark:hover:bg-slate-800/70"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="active-nav-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-brand-red-light -z-10"
+                      className="absolute inset-0 rounded-lg bg-brand-red-light dark:bg-brand-red/15 -z-10"
                     />
                   )}
                   {link.label}
@@ -137,16 +137,32 @@ export function Header() {
               title={locale === "en" ? "Switch to বাংলা" : "Switch to English"}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-brand-red-light hover:border-brand-red/40 hover:text-brand-red text-slate-700 text-sm font-semibold transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-brand-charcoal hover:bg-brand-red-light dark:hover:bg-brand-red/15 hover:border-brand-red/40 hover:text-brand-red text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors duration-200 cursor-pointer"
             >
               <Globe className="w-4 h-4 text-brand-red" />
               <span>{locale === "en" ? "EN" : "বাংলা"}</span>
             </motion.button>
 
+            <motion.button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle Dark or Light Theme"
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-brand-charcoal hover:bg-brand-red-light dark:hover:bg-brand-red/15 hover:border-brand-red/40 text-slate-700 dark:text-slate-200 hover:text-brand-red transition-colors duration-200 cursor-pointer"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-brand-red" />
+              )}
+            </motion.button>
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors"
+              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -162,7 +178,7 @@ export function Header() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:hidden overflow-hidden border-t border-slate-200 bg-white"
+              className="lg:hidden overflow-hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-dark"
             >
               <div className="px-4 py-3 space-y-1">
                 {navLinks.map((link) => {
@@ -175,8 +191,8 @@ export function Header() {
                       onClick={() => setMobileMenuOpen(false)}
                       className={`block px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                         active
-                          ? "text-brand-red bg-brand-red-light"
-                          : "text-slate-700 hover:bg-slate-50 hover:text-brand-red"
+                          ? "text-brand-red bg-brand-red-light dark:bg-brand-red/15"
+                          : "text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-brand-red"
                       }`}
                     >
                       {link.label}

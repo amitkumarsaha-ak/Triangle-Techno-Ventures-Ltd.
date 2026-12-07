@@ -47,7 +47,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white dark:bg-brand-dark min-h-screen">
       {/* Header */}
       <section className="bg-brand-dark text-white border-b-4 border-brand-red">
         <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -67,12 +67,12 @@ export default function AboutPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
               {locale === "bn" ? "আমরা কারা" : "Who We Are"}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
               {locale === "bn"
                 ? "শিল্প ও বাণিজ্যিক সুরক্ষায় আপনার নির্ভরযোগ্য ইঞ্জিনিয়ারিং পার্টনার"
                 : "Your Trusted B2B Partner for Life Safety & Industrial Fire Protection"}
             </h2>
-            <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
               {locale === "bn"
                 ? "ট্রায়াঙ্গেল টেকনো ভেঞ্চারস লিমিটেড (TTVL) বাংলাদেশের একটি শীর্ষস্থানীয় ফায়ার সেফটি সরঞ্জাম সরবরাহকারী এবং টার্নকি ইঞ্জিনিয়ারিং প্রতিষ্ঠান। আমরা ফায়ার পাম্প, সাপ্রেশন সিস্টেম, অ্যাড্রেসেবল ডিটেকশন, হাইড্র্যান্ট, স্প্রিঙ্কলার এবং প্যাসিভ ফায়ার প্রোটেকশনসহ ১০টি মূল ক্যাটাগরিতে বিশ্বমানের পণ্য সরবরাহ করি।"
                 : "Triangle Techno Ventures Ltd. (TTVL) is a premier B2B fire safety equipment supplier and turnkey MEP engineering company in Bangladesh. We stock and supply 10 core categories of UL/FM listed fire fighting equipment while delivering 7 specialized engineering services—from BFSCD plan approval and RSC/Nirapon audit remediation to BMS, HVAC, PAVA, and 24/7 AMC."}
@@ -88,14 +88,14 @@ export default function AboutPage() {
               <button
                 type="button"
                 onClick={() => openSurveyModal()}
-                className="px-5 py-3 rounded-lg border border-slate-300 hover:border-brand-red hover:bg-brand-red-light hover:text-brand-red text-slate-800 text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                className="px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-brand-red hover:bg-brand-red-light dark:hover:bg-brand-red/15 hover:text-brand-red text-slate-800 dark:text-slate-200 text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
               >
                 {TRANSLATIONS.services.bookSurvey[locale]}
               </button>
             </div>
           </FadeUp>
 
-          <FadeUp delay={0.12} className="group relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg aspect-[16/10] bg-slate-100">
+          <FadeUp delay={0.12} className="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg aspect-[16/10] bg-slate-100 dark:bg-slate-800">
             <img
               src="/images/services/fire-protection-detection.jpg"
               alt={locale === "bn" ? "আমরা কারা - ফায়ার সেফটি ইঞ্জিনিয়ারিং" : "Who We Are - Fire Safety Engineering"}
@@ -110,13 +110,13 @@ export default function AboutPage() {
             return (
               <InteractiveCard
                 key={idx}
-                className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"
+                className="p-5 rounded-xl bg-slate-50 dark:bg-brand-charcoal border border-slate-200 dark:border-slate-800 space-y-2.5"
               >
                 <div className="w-10 h-10 rounded-lg bg-brand-red text-white flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-slate-900">{cap.title[locale]}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{cap.desc[locale]}</p>
+                <h3 className="font-bold text-slate-900 dark:text-white">{cap.title[locale]}</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{cap.desc[locale]}</p>
               </InteractiveCard>
             );
           })}
@@ -124,10 +124,10 @@ export default function AboutPage() {
       </section>
 
       {/* Certifications & Licenses */}
-      <section className="bg-slate-50 border-t border-slate-200 py-14">
+      <section className="bg-slate-50 dark:bg-brand-charcoal border-t border-slate-200 dark:border-slate-800 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeUp>
-            <h2 className="text-2xl font-extrabold text-slate-900 mb-6">
+            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-6">
               {TRANSLATIONS.home.complianceTitle[locale]}
             </h2>
           </FadeUp>
@@ -135,21 +135,21 @@ export default function AboutPage() {
             {COMPLIANCE_BADGES.map((badge) => (
               <InteractiveCard
                 key={badge.code}
-                className="p-5 rounded-xl bg-white border border-slate-200 space-y-2"
+                className="p-5 rounded-xl bg-white dark:bg-brand-dark border border-slate-200 dark:border-slate-800 space-y-2"
               >
                 <div className="flex items-center gap-2 text-brand-red font-extrabold text-sm">
                   <CheckCircle2 className="w-5 h-5" />
                   <span>{badge.code}</span>
                 </div>
-                <h3 className="font-bold text-slate-900">{badge.title[locale]}</h3>
-                <p className="text-xs text-slate-600">{badge.subtitle[locale]}</p>
+                <h3 className="font-bold text-slate-900 dark:text-white">{badge.title[locale]}</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300">{badge.subtitle[locale]}</p>
               </InteractiveCard>
             ))}
           </StaggerGrid>
         </div>
       </section>
       {/* Contact Us */}
-      <section className="bg-white border-t border-slate-200 py-14">
+      <section className="bg-white dark:bg-brand-dark border-t border-slate-200 dark:border-slate-800 py-14">
         <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-brand-dark text-white p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="space-y-4 max-w-2xl">

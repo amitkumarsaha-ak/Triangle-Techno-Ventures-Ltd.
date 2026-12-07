@@ -28,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col bg-white text-slate-900">
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-white dark:bg-brand-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">
         <AppProvider>
           <MotionProvider>
             <Header />

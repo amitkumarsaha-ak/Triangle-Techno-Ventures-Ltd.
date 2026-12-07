@@ -66,7 +66,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-slate-50 dark:bg-brand-dark min-h-screen">
       {/* Header */}
       <section className="bg-brand-dark text-white border-b-4 border-brand-red">
         <FadeUp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -83,14 +83,14 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Contact Details & Map */}
           <FadeUp className="lg:col-span-5 space-y-5">
-            <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+            <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-bold text-sm text-slate-900">
+                  <h2 className="font-bold text-sm text-slate-900 dark:text-white">
                     {TRANSLATIONS.contact.headOffice[locale]}
                   </h2>
-                  <p className="text-sm text-slate-600 mt-0.5">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                     {SITE_INFO.headOffice[locale]}
                   </p>
                 </div>
@@ -99,10 +99,10 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <Warehouse className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-bold text-sm text-slate-900">
+                  <h2 className="font-bold text-sm text-slate-900 dark:text-white">
                     {TRANSLATIONS.contact.warehouse[locale]}
                   </h2>
-                  <p className="text-sm text-slate-600 mt-0.5">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                     {SITE_INFO.warehouse[locale]}
                   </p>
                 </div>
@@ -111,10 +111,10 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-bold text-sm text-slate-900">Phone</h2>
+                  <h2 className="font-bold text-sm text-slate-900 dark:text-white">Phone</h2>
                   <a
                     href={SITE_INFO.phoneHref}
-                    className="text-sm text-slate-700 hover:text-brand-red font-semibold"
+                    className="text-sm text-slate-700 dark:text-slate-200 hover:text-brand-red font-semibold"
                   >
                     {SITE_INFO.phone}
                   </a>
@@ -124,10 +124,10 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-bold text-sm text-slate-900">Email</h2>
+                  <h2 className="font-bold text-sm text-slate-900 dark:text-white">Email</h2>
                   <a
                     href={`mailto:${SITE_INFO.email}`}
-                    className="text-sm text-slate-700 hover:text-brand-red font-semibold break-all"
+                    className="text-sm text-slate-700 dark:text-slate-200 hover:text-brand-red font-semibold break-all"
                   >
                     {SITE_INFO.email}
                   </a>
@@ -137,8 +137,8 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-bold text-sm text-slate-900">Hours</h2>
-                  <p className="text-sm text-slate-600">
+                  <h2 className="font-bold text-sm text-slate-900 dark:text-white">Hours</h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">
                     {SITE_INFO.workingHours[locale]}
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export default function ContactPage() {
             </div>
 
             {/* Embedded Google Map (Uttara, Dhaka) */}
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden h-64">
+            <div className="bg-white dark:bg-brand-charcoal rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden h-64">
               <iframe
                 title="Triangle Techno Ventures Ltd. Location"
                 src="https://www.google.com/maps?q=Uttara+Sector+4+Dhaka+Bangladesh&output=embed"
@@ -169,11 +169,11 @@ export default function ContactPage() {
 
           {/* Inquiry Form */}
           <FadeUp delay={0.1} className="lg:col-span-7">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
+            <div className="bg-white dark:bg-brand-charcoal rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xs">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
                 {TRANSLATIONS.contact.sendMessage[locale]}
               </h2>
-              <p className="text-sm text-slate-600 mb-6">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
                 {locale === "bn"
                   ? "আপনার প্রয়োজনীয়তা আমাদের জানান। আমাদের ইঞ্জিনিয়ারিং সেলস টিম দ্রুত যোগাযোগ করবে।"
                   : "Send us your inquiry, BOQ, or technical question. Our engineering sales team responds within 4 business hours."}
@@ -205,7 +205,7 @@ export default function ContactPage() {
                       placeholder={TRANSLATIONS.form.fullName[locale]}
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-red"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-brand-dark text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-brand-red"
                     />
                     <input
                       type="text"
@@ -213,7 +213,7 @@ export default function ContactPage() {
                       placeholder={TRANSLATIONS.form.companyName[locale]}
                       value={form.companyName}
                       onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-red"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-brand-dark text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-brand-red"
                     />
                   </div>
 
@@ -224,7 +224,7 @@ export default function ContactPage() {
                       placeholder={TRANSLATIONS.form.email[locale]}
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-red"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-brand-dark text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-brand-red"
                     />
                     <input
                       type="tel"
@@ -232,7 +232,7 @@ export default function ContactPage() {
                       placeholder={TRANSLATIONS.form.phone[locale]}
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-red"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-brand-dark text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:border-brand-red"
                     />
                   </div>
 
